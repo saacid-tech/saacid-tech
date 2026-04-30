@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheikh Osman Secondary School - Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-indigo-900 text-white flex flex-col transition-all duration-300" id="sidebar">
+        <div class="p-6 flex items-center justify-center border-b border-indigo-800">
+            <div class="text-center">
+                <i class="fa-solid fa-graduation-cap text-3xl text-indigo-400 mb-2"></i>
+                <h1 class="font-bold text-lg leading-tight tracking-wide text-white">Sheikh Osman</h1>
+                <p class="text-xs text-indigo-300 tracking-wider uppercase mt-1">Secondary School</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-indigo-800 rounded-lg text-white font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-indigo-200 hover:bg-indigo-800 hover:text-white rounded-lg transition-colors">
+                <i class="fa-solid fa-users w-5"></i> Students
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-indigo-200 hover:bg-indigo-800 hover:text-white rounded-lg transition-colors">
+                <i class="fa-solid fa-chalkboard-user w-5"></i> Teachers
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-indigo-200 hover:bg-indigo-800 hover:text-white rounded-lg transition-colors">
+                <i class="fa-solid fa-book w-5"></i> Classes & Exams
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-indigo-200 hover:bg-indigo-800 hover:text-white rounded-lg transition-colors">
+                <i class="fa-solid fa-clipboard-user w-5"></i> Attendance
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-indigo-200 hover:bg-indigo-800 hover:text-white rounded-lg transition-colors">
+                <i class="fa-solid fa-file-invoice-dollar w-5"></i> Finance
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-indigo-800">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-indigo-200 hover:bg-indigo-800 hover:text-white rounded-lg transition-colors">
+                <i class="fa-solid fa-gear w-5"></i> Settings
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 z-10 relative">
+            <div class="flex items-center gap-4">
+                <button id="menu-toggle" class="text-slate-500 hover:text-indigo-600 focus:outline-none hidden md:block">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 class="text-xl font-semibold text-slate-700">Dashboard Overview</h2>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <button class="relative text-slate-500 hover:text-indigo-600 transition-colors">
+                    <i class="fa-regular fa-bell text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center border-2 border-white">3</span>
+                </button>
+                
+                <div class="flex items-center gap-3 pl-4 border-l border-slate-200 cursor-pointer">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4f46e5&color=fff" alt="Admin Profile" class="h-9 w-9 rounded-full object-cover border-2 border-indigo-100">
+                    <div class="hidden md:block text-sm text-right">
+                        <p class="font-semibold text-slate-700 leading-tight">Admin</p>
+                        <p class="text-slate-500 text-xs">Principal Office</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-6 md:p-8">
+            
+            <div class="bg-gradient-to-r from-indigo-600 to-blue-500 rounded-2xl p-6 text-white shadow-lg mb-8 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-1">Welcome back to Sheikh Osman! 👋</h3>
+                    <p class="text-indigo-100">Here is what is happening at the school today.</p>
+                </div>
+                <div class="hidden sm:block text-5xl opacity-80">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start justify-between">
+                    <div>
+                        <p class="text-slate-500 text-sm font-medium mb-1">Total Students</p>
+                        <h4 class="text-3xl font-bold text-slate-800">1,248</h4>
+                        <p class="text-emerald-500 text-sm font-medium mt-2 flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +4% this term
+                        </p>
+                    </div>
+                    <div class="bg-blue-50 text-blue-600 h-12 w-12 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start justify-between">
+                    <div>
+                        <p class="text-slate-500 text-sm font-medium mb-1">Total Teachers</p>
+                        <h4 class="text-3xl font-bold text-slate-800">84</h4>
+                        <p class="text-slate-400 text-sm font-medium mt-2">Active staff</p>
+                    </div>
+                    <div class="bg-indigo-50 text-indigo-600 h-12 w-12 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-person-chalkboard"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start justify-between">
+                    <div>
+                        <p class="text-slate-500 text-sm font-medium mb-1">Avg. Attendance</p>
+                        <h4 class="text-3xl font-bold text-slate-800">92%</h4>
+                        <p class="text-emerald-500 text-sm font-medium mt-2 flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +2% from yesterday
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-600 h-12 w-12 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start justify-between">
+                    <div>
+                        <p class="text-slate-500 text-sm font-medium mb-1">Fee Collection</p>
+                        <h4 class="text-3xl font-bold text-slate-800">85%</h4>
+                        <p class="text-amber-500 text-sm font-medium mt-2 flex items-center gap-1">
+                            <i class="fa-regular fa-clock"></i> 15% pending
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 text-amber-600 h-12 w-12 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-2 glass-card rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-white">
+                        <h3 class="font-bold text-slate-800 text-lg">Recent Enrollments</h3>
+                        <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">View All</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+                                    <th class="px-6 py-4 font-medium">Student Info</th>
+                                    <th class="px-6 py-4 font-medium">Grade Level</th>
+                                    <th class="px-6 py-4 font-medium">Date Enrolled</th>
+                                    <th class="px-6 py-4 font-medium">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-8 w-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs">AH</div>
+                                            <div>
+                                                <p class="font-semibold text-slate-800">Ali Hassan</p>
+                                                <p class="text-xs text-slate-500">ID: SOS-2026-001</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Form 1</td>
+                                    <td class="px-6 py-4 text-slate-600">April 24, 2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Active</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-8 w-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xs">FA</div>
+                                            <div>
+                                                <p class="font-semibold text-slate-800">Fatima Abdi</p>
+                                                <p class="text-xs text-slate-500">ID: SOS-2026-002</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Form 3</td>
+                                    <td class="px-6 py-4 text-slate-600">April 23, 2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Active</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-8 w-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xs">OJ</div>
+                                            <div>
+                                                <p class="font-semibold text-slate-800">Omar Jama</p>
+                                                <p class="text-xs text-slate-500">ID: SOS-2026-003</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Form 2</td>
+                                    <td class="px-6 py-4 text-slate-600">April 22, 2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Pending</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl shadow-sm border border-slate-100 overflow-hidden bg-white">
+                    <div class="px-6 py-5 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-lg">School Noticeboard</h3>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center justify-center h-14 w-14 bg-indigo-50 rounded-xl text-indigo-600 flex-shrink-0">
+                                <span class="text-xs font-bold uppercase">Apr</span>
+                                <span class="text-lg font-black leading-none">28</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-1">Mid-Term Examinations</h4>
+                                <p class="text-sm text-slate-500 line-clamp-2">Exams for Form 1 through Form 4 begin. Make sure classroom setups are finalized.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center justify-center h-14 w-14 bg-blue-50 rounded-xl text-blue-600 flex-shrink-0">
+                                <span class="text-xs font-bold uppercase">May</span>
+                                <span class="text-lg font-black leading-none">05</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-1">Staff Meeting</h4>
+                                <p class="text-sm text-slate-500 line-clamp-2">Monthly meeting in the main hall. Attendance for all teaching staff is mandatory.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center justify-center h-14 w-14 bg-emerald-50 rounded-xl text-emerald-600 flex-shrink-0">
+                                <span class="text-xs font-bold uppercase">May</span>
+                                <span class="text-lg font-black leading-none">12</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-1">Parent-Teacher Conference</h4>
+                                <p class="text-sm text-slate-500 line-clamp-2">Reviewing mid-term results with parents. Starting at 9:00 AM.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple script to toggle sidebar if you want to make it collapsible later
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            if (sidebar.classList.contains('w-64')) {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-20');
+            } else {
+                sidebar.classList.remove('w-20');
+                sidebar.classList.add('w-64');
+            }
+        });
+    </script>
+</body>
+</html>
